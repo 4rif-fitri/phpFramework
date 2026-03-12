@@ -1,0 +1,20 @@
+<?php 
+
+class Model{
+	protected $host = "localhost";
+	protected $user = "root";
+	protected $password = "";
+	protected $database = "framework";
+	protected $conn;
+
+	public function __construct()
+	{
+		// Buat sambungan di dalam constructor
+		$this->conn = mysqli_connect($this->host, $this->user, $this->password, $this->database);
+
+		// Check jika sambungan gagal
+		if (!$this->conn) {
+			die("Connection failed: " . mysqli_connect_error());
+		}
+	}
+}
