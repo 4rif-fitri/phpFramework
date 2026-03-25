@@ -8,4 +8,10 @@ class About extends Controller{
 	public function page(){
 		$this->view("about/page");
 	}
+
+	public function logout()
+	{
+		session_destroy();
+		header('Location: ' . BASEURL . '/login');
+	}
 }

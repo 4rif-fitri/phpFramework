@@ -1,10 +1,10 @@
 <?php 
 
 class Model{
-	protected $host = "localhost";
-	protected $user = "root";
-	protected $password = "";
-	protected $database = "framework";
+	protected $host = DB_HOST;
+	protected $user = DB_USER;
+	protected $password = DB_PASSWORD;
+	protected $database = DB_NAME;
 	protected $conn;
 
 	public function __construct()

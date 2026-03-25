@@ -1,6 +1,6 @@
-<link rel="stylesheet" href="<?= BASEURL ?>/libs/bootstrap.min.css">
-<script src="<?= BASEURL ?>/libs/bootstrap.min.js"></script>
-<script src="<?= BASEURL ?>/libs/jquery.min.js"></script>
+<link rel="stylesheet" href="<?= BASEURL ?>/public/libs/bootstrap.min.css">
+<script src="<?= BASEURL ?>/public/libs/bootstrap.min.js"></script>
+<script src="<?= BASEURL ?>/public/libs/jquery.min.js"></script>
 
 <nav class="navbar navbar-expand bg-body-tertiary">
 	<div class="container">

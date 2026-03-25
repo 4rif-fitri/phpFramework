@@ -1,49 +1,69 @@
-<?php 
+<?php
 
-class App{
+class App
+{
 	protected $controller = "Home";
 	protected $method = "index";
 	protected $params = [];
 
-	public function __construct(){
-	
+	// Definisi Middleware untuk setiap controller/method
+	private $routes = [
+		'auth' => ['mahasiswa', 'gallery', 'albums', 'logout', 'users', 'addAlbum'],
+		'guest' => ['login', 'register', 'home']
+	];
+
+	public function __construct()
+	{
 		$url = $this->parseURL();
 
-		if (isset($url[0]) && file_exists('../app/controllers/' . $url[0] . '.php')) {
-			$this->controller = $url[0];
-			unset($url[0]); //remove index 0
+		// 1. Tentukan Controller
+		if (isset($url[0]) && file_exists(APPROOT . '/app/controllers/' . ucfirst($url[0]) . '.php')) {
+			$this->controller = ucfirst($url[0]);
+			unset($url[0]);
 		}
 
-		require_once '../app/controllers/'. $this->controller . '.php';
+		// 2. SEMAK MIDDLEWARE SEBELUM LOAD CONTROLLER
+		$this->checkMiddleware($this->controller);
+
+		require_once APPROOT . '/app/controllers/' . $this->controller . '.php';
 		$this->controller = new $this->controller;
 
-
-		//method
-		if(isset($url[1])){
-			if(method_exists($this->controller, $url[1])){
+		// 3. Tentukan Method
+		if (isset($url[1])) {
+			if (method_exists($this->controller, $url[1])) {
 				$this->method = $url[1];
 				unset($url[1]);
 			}
 		}
 
-		if(!empty($url)){
+		if (!empty($url)) {
 			$this->params = array_values($url);
 		}
 
 		call_user_func_array([$this->controller, $this->method], $this->params);
 	}
 
-	public function parseURL(){
-		
-		if(isset($_GET["url"])){
+	private function checkMiddleware($controllerName)
+	{
+		$name = strtolower($controllerName);
 
+		if (in_array($name, $this->routes['auth'])) {
+			Middleware::run('auth');
+		}
+
+		if (in_array($name, $this->routes['guest'])) {
+			// Kecuali jika user mahu ke login/register walaupun sudah login
+			Middleware::run('guest');
+		}
+	}
+
+	public function parseURL()
+	{
+		if (isset($_GET["url"])) {
 			$url = rtrim($_GET["url"], "/");
 			$url = filter_var($url, FILTER_SANITIZE_URL);
-			$url = explode("/", $url);
-			return $url;
+			return explode("/", $url);
 		}
 		return [];
 	}
 }
-
-?>
